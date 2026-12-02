@@ -1,5 +1,12 @@
 # @unframed/react
 
+## 1.0.0-rc.7
+
+### Patch Changes
+
+- Updated dependencies [283ffd3]
+  - @unframed/core@1.0.0-rc.7
+
 ## 1.0.0-rc.6
 
 ### Patch Changes
