@@ -176,6 +176,8 @@ function meaning(attr: Attr, element: Element): Meaning {
   if ((m = raw.match(/^on:(.+)$/))) return { kind: 'event', name: withoutModifiers(m[1]!.split('|')[0]!) };
   if ((m = raw.match(/^bind:(.+)$/))) return m[1] === 'this' ? { kind: 'ignore' } : { kind: 'property', name: m[1]!, bound: true };
   if (/^(class|use|style|transition|in|out|animate):/.test(raw)) return { kind: 'ignore' };
+  // HTML's own event handler attributes, like onclick="…": they work on every element.
+  if (!element.wrapper && (m = raw.match(/^on([a-z]+)$/))) return { kind: 'event', name: m[1]! };
   // JSX
   if (['key', 'ref', 'children', 'className', 'htmlFor', 'dangerouslySetInnerHTML', 'suppressHydrationWarning'].includes(raw)) return { kind: 'ignore' };
   if ((m = raw.match(/^on([A-Z]\w*)$/))) {
