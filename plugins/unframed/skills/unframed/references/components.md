@@ -1,4 +1,4 @@
-# Unframed 1.0.0-rc.6 components
+# Unframed 1.0.0-rc.7 components
 
 ## Accordion
 
