@@ -9,7 +9,7 @@
 // Bash and the web are off: the agent only has the files, plus the skill and
 // the server when the condition gives them.
 import { spawn, spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,6 +24,7 @@ const { values: args } = parseArgs({
     repeats: { type: 'string', default: '1' },
     model: { type: 'string', default: 'sonnet' },
     concurrency: { type: 'string', default: '3' },
+    resume: { type: 'string' },
   },
 });
 
@@ -141,6 +142,7 @@ function runAgent(task, condition, dir) {
       resolve({
         exitCode: code,
         error: result?.is_error ? String(result.result ?? result.subtype ?? 'error').slice(0, 200) : code ? stderr.trim().slice(-500) : undefined,
+        stopReason: result?.terminal_reason ?? result?.subtype,
         costUsd: result?.total_cost_usd,
         turns: result?.num_turns,
         durationMs: result?.duration_ms,
@@ -152,25 +154,41 @@ function runAgent(task, condition, dir) {
 
 // --- The matrix ----------------------------------------------------------------
 
+// A run that failed because of the account, not the agent: signed out, or a usage limit.
+const accountError = (error = '') => /authenticate|log ?in|limit|quota|overloaded/i.test(error);
+
+// --resume <file>: keep that file's runs that weren't stopped by the account, and run the rest.
+const outDir = fileURLToPath(new URL('results/', import.meta.url));
+const out = args.resume ?? join(outDir, `${new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19)}.json`);
+const kept = args.resume ? JSON.parse(readFileSync(args.resume, 'utf8')).results.filter((r) => !accountError(r.error)) : [];
+const done = new Set(kept.map((r) => `${r.task}|${r.condition}|${r.repeat}`));
+
 const jobs = [];
 for (let r = 1; r <= Number(args.repeats); r++)
-  for (const task of selectedTasks) for (const condition of selectedConditions) jobs.push({ task, condition, repeat: r });
+  for (const task of selectedTasks)
+    for (const condition of selectedConditions) if (!done.has(`${task.id}|${condition}|${r}`)) jobs.push({ task, condition, repeat: r });
 
 const stamp = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 19);
 const runsDir = join(work, 'runs', stamp);
-console.log(`Unframed ${unframedVersion}, model ${args.model}: ${jobs.length} runs (${selectedTasks.length} tasks × ${selectedConditions.length} conditions × ${args.repeats}).\n`);
+console.log(
+  `Unframed ${unframedVersion}, model ${args.model}: ${jobs.length} runs (${selectedTasks.length} tasks × ${selectedConditions.length} conditions × ${args.repeats})` +
+    (kept.length ? `, ${kept.length} kept from ${args.resume}` : '') +
+    '.\n',
+);
 
-const results = [];
+const results = [...kept];
 let next = 0;
+let stopped;
 async function worker() {
-  while (next < jobs.length) {
+  while (next < jobs.length && !stopped) {
     const { task, condition, repeat } = jobs[next++];
     const dir = join(runsDir, `${task.id}--${condition}--${repeat}`);
     createProject(dir, condition);
     const run = await runAgent(task, condition, dir);
-    if (/authenticate|log ?in/i.test(run.error ?? '')) {
-      console.error(`\nClaude Code isn't signed in: ${run.error}\nRun \`claude auth login\`, then run the eval again.`);
-      process.exit(1);
+    if (accountError(run.error)) {
+      // Every run after this one would fail the same way: stop, and keep what's done.
+      stopped ??= run.error;
+      continue;
     }
     const graded = grade(task, dir, fixture);
     const entry = { task: task.id, condition, repeat, dir, ...run, ...graded };
@@ -185,8 +203,10 @@ async function worker() {
 }
 await Promise.all(Array.from({ length: Number(args.concurrency) }, worker));
 
-const outDir = fileURLToPath(new URL('results/', import.meta.url));
 mkdirSync(outDir, { recursive: true });
-const out = join(outDir, `${stamp}.json`);
 writeFileSync(out, `${JSON.stringify({ date: new Date().toISOString(), unframedVersion, model: args.model, results }, null, 2)}\n`);
 console.log(`\n${summarize(results, selectedConditions)}\n\nResults: ${out}\nProjects: ${runsDir}`);
+if (stopped) {
+  console.error(`\nStopped: ${stopped}\n${jobs.length - (results.length - kept.length)} runs left. When the account works again:\n  npm run eval -w @unframed/mcp -- --repeats ${args.repeats} --resume ${out}`);
+  process.exitCode = 1;
+}
