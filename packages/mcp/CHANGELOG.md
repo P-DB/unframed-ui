@@ -1,5 +1,11 @@
 # @unframed/mcp
 
+## 1.0.0-rc.8
+
+### Patch Changes
+
+- be1cd6a: `validate_usage` accepts HTML's own event handler attributes on custom elements, like `<uf-button onclick="save()">`, instead of reporting an unknown attribute. A handler for an event the element never fires is still flagged.
+
 ## 1.0.0-rc.7
 
 No changes in this release.
