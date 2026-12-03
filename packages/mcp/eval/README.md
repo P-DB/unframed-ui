@@ -8,7 +8,10 @@ npm run eval -w @unframed/mcp -- --repeats 3                    # more runs, ste
 npm run eval -w @unframed/mcp -- --tasks html-signup --conditions baseline,mcp
 npm run eval -w @unframed/mcp -- --model opus --concurrency 4
 node packages/mcp/eval/regrade.mjs packages/mcp/eval/results/<date>.json   # grade past runs again
+npm run eval -w @unframed/mcp -- --repeats 3 --resume eval/results/<date>.json   # finish a run that stopped
 ```
+
+If the account hits a usage limit or is signed out, the eval stops at the first such error and saves what's done; `--resume` keeps those runs and runs only the missing ones.
 
 Needs the `claude` CLI signed in (`claude auth login`) and the skill built (`npm run skill -w @unframed/cli`). Runs count against that account's usage: about $0.10–0.30 each with Sonnet.
 
@@ -69,3 +72,21 @@ The server now gives the React, Vue and Angular imports in `list_components` and
 | after | 6/6 | 11.7 | $0.110 | 18 s | 11 |
 
 Every run called `get_framework_guide` once, and the agent searched `node_modules` a quarter as often.
+
+## Full run: 2026-12-03
+
+Unframed 1.0.0-rc.7, Sonnet, all 10 tasks (4 React, 3 Vue, 3 HTML) × 4 setups × 3 runs: 120 runs, $15.36 in all.
+
+| Setup | Passed | Turns | Cost | Time | File searches |
+|---|---|---|---|---|---|
+| baseline | 18/30 (60%) | 17.2 | $0.134 | 35 s | 14.9 |
+| skill | 30/30 | 10.9 | $0.145 | 22 s | 6.7 |
+| mcp | 30/30 | 11.2 | $0.107 | 19 s | 1.4 |
+| skill+mcp | 30/30 | 11.4 | $0.126 | 19 s | 2.1 |
+
+- **With any help, every run passed (90/90); without, 60%.** On the HTML and Vue tasks, where no type checker helps, 12/18 without help against 18/18 in every helped setup.
+- **How the baseline failed:** 5 times it searched `node_modules` and wrote no file; 3 times it imported components that don't exist (`import { Button, Menu } from '@unframed/react'`), caught by both `tsc` and `validate_usage`; 4 times it left out Unframed or a required component.
+- **The MCP server is the cheapest setup:** $0.107 a run, 20% less than the baseline and 26% less than the skill, with a tenth of the baseline's file searches (1.4 against 14.9). With help, the agent needed about two thirds of the turns and half the time.
+- The agent called `validate_usage` in 59 of 60 runs that had the server.
+- One skill run first failed on correct HTML: `validate_usage` didn't know HTML's own handler attributes (`onclick="…"`). Fixed, and the runs regraded.
+- The first attempt stopped at the account's usage limit after 45 runs. The runner now stops at the first such error and resumes; the 5 runs of repeat 2 that finished right before the limit were discarded, in case the limit cut them short.

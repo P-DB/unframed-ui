@@ -208,3 +208,14 @@ describe('imports', () => {
     );
   });
 });
+
+describe('HTML event handler attributes', () => {
+  it('accepts onclick and other DOM events on custom elements', () => {
+    expect(messages('<uf-button onclick="archive()">Archive</uf-button>')).toEqual([]);
+    expect(messages('<uf-input label="Name" oninput="update(this.value)"></uf-input>')).toEqual([]);
+  });
+
+  it('flags a handler for an event the element never fires', () => {
+    expect(messages('<uf-button onfoo="x()">Save</uf-button>')[0]).toMatch(/"onfoo" listens for a "foo" event, which <uf-button> never fires/);
+  });
+});
