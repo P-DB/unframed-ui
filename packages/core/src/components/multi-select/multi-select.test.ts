@@ -80,7 +80,7 @@ describe('uf-multi-select', () => {
     const { el } = await setup();
     el.value = ['cheese', 'basil'];
     await el.updateComplete;
-    const remove = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('[part="chip-remove"]');
+    const remove = el.shadowRoot!.querySelectorAll<HTMLButtonElement>('[part="chip-remove-button"]');
     expect(remove[1].getAttribute('aria-label')).toBe('Remove Basil');
     remove[1].click();
     await el.updateComplete;
@@ -115,7 +115,7 @@ describe('uf-multi-select', () => {
     setTranslations({ removeOption: 'Rimuovi {name}' }, 'it');
     const el = await fixture<UfMultiSelect>('<div lang="it"><uf-multi-select label="Gusti"><option selected>Fragola</option></uf-multi-select></div>', 'uf-multi-select');
     await settle();
-    expect(el.shadowRoot!.querySelector('[part="chip-remove"]')!.getAttribute('aria-label')).toBe('Rimuovi Fragola');
+    expect(el.shadowRoot!.querySelector('[part="chip-remove-button"]')!.getAttribute('aria-label')).toBe('Rimuovi Fragola');
   });
 
   it('has no axe violations, open or closed', async () => {

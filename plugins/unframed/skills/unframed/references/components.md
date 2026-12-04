@@ -1599,7 +1599,7 @@ Arrow keys move, typing a letter jumps to an item, Escape closes.
 
 | Event | Type | Description |
 |---|---|---|
-| `uf-select` | `CustomEvent<MenuSelectDetail>` | An item was chosen (bubbles up from the menu). |
+| `uf-item-select` | `CustomEvent<MenuSelectDetail>` | An item was chosen (bubbles up from the menu). |
 | `uf-show` | `Event` | The menu opened. |
 | `uf-hide` |  | The menu closed. |
 
@@ -1648,7 +1648,7 @@ Arrow keys move, typing a letter jumps to an item, Escape closes.
 
 | Event | Type | Description |
 |---|---|---|
-| `uf-select` | `CustomEvent<MenuSelectDetail>` | An item was chosen. Cancel it to keep a dropdown open. |
+| `uf-item-select` | `CustomEvent<MenuSelectDetail>` | An item was chosen. Cancel it to keep a dropdown open. |
 
 #### Slots
 
@@ -1662,7 +1662,7 @@ Arrow keys move, typing a letter jumps to an item, Escape closes.
 
 | Attribute | Property | Type | Default | Description |
 |---|---|---|---|---|
-| `value` |  | `string` | `''` | Identifies the item in the menu's `uf-select` event. |
+| `value` |  | `string` | `''` | Identifies the item in the menu's `uf-item-select` event. |
 | `type` |  | `'normal' \| 'checkbox'` | `'normal'` | `checkbox` items toggle `checked` when selected. |
 | `checked` |  | `boolean` | `false` | Whether a checkbox item is on. |
 | `disabled` |  | `boolean` | `false` | Disables the item. |
@@ -2115,7 +2115,7 @@ Type to filter, Enter or a click to pick, and the list stays open for the next o
 | `box` | The bordered box with the chips and the input. |
 | `chips` | The list of picked options. |
 | `chip` | A picked option. |
-| `chip-remove` | A chip's remove button. |
+| `chip-remove-button` | A chip's remove button. |
 | `input` | The native `<input>`. |
 | `toggle` | The button that opens the list. |
 | `listbox` | The floating list. |

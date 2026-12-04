@@ -116,7 +116,7 @@ export class UfMenuItem extends LitElement {
     disabled: { type: Boolean, reflect: true },
   };
 
-  /** Identifies the item in the menu's `uf-select` event. */
+  /** Identifies the item in the menu's `uf-item-select` event. */
   declare value: string;
   /** `checkbox` items toggle `checked` when selected. */
   declare type: 'normal' | 'checkbox';

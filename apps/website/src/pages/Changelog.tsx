@@ -4,7 +4,7 @@ import { NavLink } from 'react-router';
 import { releases, type ChangeKind } from '../changelog';
 
 const kindTitles: Record<ChangeKind, string> = { major: 'Major changes', minor: 'Minor changes', patch: 'Patch changes' };
-const packageNames: Record<string, string> = { core: 'Core', tokens: 'Tokens', react: 'React', vue: 'Vue', angular: 'Angular', cli: 'CLI' };
+const packageNames: Record<string, string> = { core: 'Core', tokens: 'Tokens', react: 'React', vue: 'Vue', angular: 'Angular', cli: 'CLI', mcp: 'MCP' };
 
 /** `code`, **bold** and [links](url) in a line of text. */
 function inline(text: string): ReactNode[] {

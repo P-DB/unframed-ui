@@ -20,7 +20,7 @@ export interface MenuSelectDetail {
  *
  * @slot - `<uf-menu-item>` elements and `<hr>` separators.
  *
- * @event {CustomEvent<MenuSelectDetail>} uf-select - An item was chosen. Cancel it to keep a dropdown open.
+ * @event {CustomEvent<MenuSelectDetail>} uf-item-select - An item was chosen. Cancel it to keep a dropdown open.
  */
 export class UfMenu extends LitElement {
   static override styles = css`
@@ -107,7 +107,7 @@ export class UfMenu extends LitElement {
     if (item.disabled) return;
     if (item.type === 'checkbox') item.checked = !item.checked;
     this.dispatchEvent(
-      new CustomEvent<MenuSelectDetail>('uf-select', {
+      new CustomEvent<MenuSelectDetail>('uf-item-select', {
         bubbles: true,
         composed: true,
         cancelable: true,

@@ -91,7 +91,7 @@ describe('@unframed/vue', () => {
     expect(multi.value).toEqual(['olives']);
     expect((segmented as HTMLElement & { value: string }).value).toBe('grid');
 
-    (multi.shadowRoot!.querySelector('[part="chip-remove"]') as HTMLButtonElement).click();
+    (multi.shadowRoot!.querySelector('[part="chip-remove-button"]') as HTMLButtonElement).click();
     segmented.shadowRoot!.querySelector<HTMLButtonElement>('[role="radio"]')!.click();
     await settle();
     expect(toppings.value).toEqual([]);
