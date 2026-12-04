@@ -23,11 +23,32 @@ export interface Release {
 const kinds: Record<string, ChangeKind> = { 'Major Changes': 'major', 'Minor Changes': 'minor', 'Patch Changes': 'patch' };
 const rank: Record<ChangeKind, number> = { major: 0, minor: 1, patch: 2 };
 
-/** Newest first, by semver. */
-const byVersion = (a: string, b: string) => {
-  const [x, y] = [a, b].map((v) => v.split('.').map(Number));
-  return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
-};
+/** Compares two versions by semver: 1.0.0 > 1.0.0-rc.10 > 1.0.0-rc.9 > 0.13.1. */
+export function compareVersions(a: string, b: string): number {
+  const parse = (v: string) => {
+    const [core, pre] = v.split(/-(.*)/s);
+    return { core: core.split('.').map(Number), pre: pre ? pre.split('.') : [] };
+  };
+  const x = parse(a);
+  const y = parse(b);
+  for (let i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return x.core[i] - y.core[i];
+  // A release comes after its pre-releases.
+  if (!x.pre.length || !y.pre.length) return y.pre.length - x.pre.length;
+  for (let i = 0; i < Math.max(x.pre.length, y.pre.length); i++) {
+    const [p, q] = [x.pre[i], y.pre[i]];
+    if (p === undefined || q === undefined) return p === undefined ? -1 : 1;
+    if (p === q) continue;
+    const [m, n] = [Number(p), Number(q)];
+    // Numbers compare as numbers (rc.10 after rc.9), and come before words.
+    if (Number.isInteger(m) && Number.isInteger(n)) return m - n;
+    if (Number.isInteger(m) !== Number.isInteger(n)) return Number.isInteger(m) ? -1 : 1;
+    return p < q ? -1 : 1;
+  }
+  return 0;
+}
+
+/** Newest first. */
+const byVersion = (a: string, b: string) => compareVersions(b, a);
 
 function parse(): Release[] {
   const releases = new Map<string, Map<string, Change>>();
