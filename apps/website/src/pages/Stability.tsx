@@ -11,6 +11,7 @@ const publicApi: [string, string][] = [
   ['Translation keys', 'The keys of `setTranslations()`, and their placeholders like `{count}`.'],
   ['Framework packages', 'Component and prop names, events like `onUfHide`, and the `v-model` and `ngModel` bindings.'],
   ['CLI', 'The commands and options of `@unframed/cli`.'],
+  ['MCP server', 'The tools of `@unframed/mcp`, like `get_component` and `validate_usage`, and their inputs.'],
 ];
 
 const notPublic: [string, string][] = [
@@ -18,6 +19,7 @@ const notPublic: [string, string][] = [
   ['Members marked internal', 'Anything not in the API tables, even if JavaScript lets you reach it.'],
   ['Exact look', 'Colors, spacing and motion can be refined in any release, within the same design.'],
   ['Default texts', 'The English wording, and that of the built-in languages, may be improved. The keys stay.'],
+  ['MCP answers', 'The wording and layout of what the MCP tools return, and which problems `validate_usage` finds, improve in any release.'],
 ];
 
 /** The versioning, browser support and deprecation policy. */
@@ -93,7 +95,10 @@ export function Stability() {
           { pkg: code('@unframed/core'), supports: 'Any framework, or none' },
         ]}
       />
-      <p>Dropping a framework version is a breaking change.</p>
+      <p>
+        Every change is also checked against the oldest version of each: React 18.0, Vue 3.4 and Angular 20.0. Dropping a
+        framework version is a breaking change.
+      </p>
 
       <h2>Deprecations</h2>
       <p>

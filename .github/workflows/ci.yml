@@ -36,3 +36,18 @@ jobs:
           name: visual-differences
           path: packages/core/.vitest/attachments/
           if-no-files-found: ignore
+
+  # The Stability page promises React 18, Vue 3.4 and Angular 20 and later; the job
+  # above tests the newer versions installed here. This installs the packed packages
+  # in projects with the oldest versions, and type-checks, renders or compiles there.
+  oldest-frameworks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node scripts/check-oldest-frameworks.mjs
