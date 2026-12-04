@@ -1,5 +1,19 @@
 # @unframed/react
 
+## 1.0.0-rc.9
+
+### Minor Changes
+
+- f3a2e7c: Two names change before the 1.0 API freeze, so they can't be confused with others.
+  
+  - **The `uf-select` event is now `uf-item-select`**, on `<uf-menu>` and `<uf-dropdown>`. The old name was also the tag of `<uf-select>`, the select field, which fires the native `change`. Update your listeners: `addEventListener('uf-item-select', …)`, `onUfItemSelect` in React, `@uf-item-select` in Vue, `(uf-item-select)` in Angular. The detail is unchanged.
+  - **`<uf-multi-select>`'s `chip-remove` part is now `chip-remove-button`**, like `remove-button` in `<uf-file-upload>` and `close-button` elsewhere. Update `::part(chip-remove)` selectors.
+
+### Patch Changes
+
+- Updated dependencies [f3a2e7c]
+  - @unframed/core@1.0.0-rc.9
+
 ## 1.0.0-rc.8
 
 ### Patch Changes

@@ -18,13 +18,13 @@
     "angular",
     "lit"
   ],
-  "version": "1.0.0-rc.8",
+  "version": "1.0.0-rc.9",
   "mcpServers": {
     "unframed": {
       "command": "npx",
       "args": [
         "-y",
-        "@unframed/mcp@1.0.0-rc.8"
+        "@unframed/mcp@1.0.0-rc.9"
       ]
     }
   }
