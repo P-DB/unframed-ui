@@ -132,7 +132,7 @@ describe('@unframed/angular', () => {
     expect(multi.value).toEqual(['olives']);
     expect($<HTMLElement & { value: string }>('uf-segmented-control').value).toBe('grid');
 
-    multi.shadowRoot!.querySelector<HTMLButtonElement>('[part="chip-remove"]')!.click();
+    multi.shadowRoot!.querySelector<HTMLButtonElement>('[part="chip-remove-button"]')!.click();
     $('uf-segmented-control').shadowRoot!.querySelector<HTMLButtonElement>('[role="radio"]')!.click();
     await settle();
     expect(instance.toppings).toEqual([]);

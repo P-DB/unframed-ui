@@ -18,7 +18,7 @@ export type { MenuSelectDetail } from '../menu/menu.js';
  * @slot trigger - The button that opens the menu.
  * @slot - A `<uf-menu>`.
  *
- * @event {CustomEvent<MenuSelectDetail>} uf-select - An item was chosen (bubbles up from the menu).
+ * @event {CustomEvent<MenuSelectDetail>} uf-item-select - An item was chosen (bubbles up from the menu).
  * @event uf-show - The menu opened.
  * @event uf-hide - The menu closed.
  *
@@ -38,7 +38,7 @@ export class UfDropdown extends UfPopover {
 
   constructor() {
     super();
-    this.addEventListener('uf-select', this.#onSelect as EventListener);
+    this.addEventListener('uf-item-select', this.#onSelect as EventListener);
     this.addEventListener('keydown', this.#onKeyDown);
   }
 

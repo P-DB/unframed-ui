@@ -89,7 +89,7 @@ describe('uf-dropdown / uf-menu', () => {
   it('emits uf-select, closes and refocuses the trigger', async () => {
     const { dropdown, trigger, items, open } = await setup();
     const onSelect = vi.fn();
-    dropdown.addEventListener('uf-select', onSelect);
+    dropdown.addEventListener('uf-item-select', onSelect);
     await open();
     press(items[1], 'Enter');
     await dropdown.updateComplete;
@@ -112,7 +112,7 @@ describe('uf-dropdown / uf-menu', () => {
   it('ignores disabled items', async () => {
     const { dropdown, items, open } = await setup();
     const onSelect = vi.fn();
-    dropdown.addEventListener('uf-select', onSelect);
+    dropdown.addEventListener('uf-item-select', onSelect);
     await open();
     items[2].click();
     expect(onSelect).not.toHaveBeenCalled();

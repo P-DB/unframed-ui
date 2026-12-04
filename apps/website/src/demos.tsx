@@ -1522,7 +1522,7 @@ const drawer = ref();
         title: 'Menu button',
         description: 'Arrow keys move, typing a letter jumps to an item, Escape closes.',
         Preview: () => (
-          <UfDropdown onUfSelect={(e) => toast(`Chose "${e.detail.value}"`)}>
+          <UfDropdown onUfItemSelect={(e) => toast(`Chose "${e.detail.value}"`)}>
             <UfButton slot="trigger" variant="secondary">
               Actions
               <UfIcon slot="suffix" name="chevron-down" />
@@ -1554,7 +1554,7 @@ const drawer = ref();
   </uf-menu>
 </uf-dropdown>`),
         react: code(`
-<UfDropdown onUfSelect={(e) => run(e.detail.value)}>
+<UfDropdown onUfItemSelect={(e) => run(e.detail.value)}>
   <UfButton slot="trigger" variant="secondary">Actions</UfButton>
   <UfMenu label="Project actions">
     <UfMenuItem value="edit">Edit<span slot="suffix">⌘E</span></UfMenuItem>
@@ -1564,7 +1564,7 @@ const drawer = ref();
   </UfMenu>
 </UfDropdown>`),
         vue: code(`
-<UfDropdown @uf-select="(e) => run(e.detail.value)">
+<UfDropdown @uf-item-select="(e) => run(e.detail.value)">
   <UfButton slot="trigger" variant="secondary">Actions</UfButton>
   <UfMenu label="Project actions">
     <UfMenuItem value="edit">Edit<span slot="suffix">⌘E</span></UfMenuItem>
@@ -1574,7 +1574,7 @@ const drawer = ref();
   </UfMenu>
 </UfDropdown>`),
         angular: code(`
-<uf-dropdown (uf-select)="run($event.detail.value)">
+<uf-dropdown (uf-item-select)="run($event.detail.value)">
   <uf-button slot="trigger" variant="secondary">Actions</uf-button>
   <uf-menu label="Project actions">
     <uf-menu-item value="edit">Edit<span slot="suffix">⌘E</span></uf-menu-item>

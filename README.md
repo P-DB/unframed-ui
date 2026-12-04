@@ -194,7 +194,10 @@ Dark mode follows `prefers-color-scheme` automatically. Force a theme with `data
 
 ## Conventions
 
-- **Tags:** `uf-*` · **Events:** `uf-*` (e.g. `uf-change`) · **CSS:** `--uf-*` and `::part()`
+- **Tags:** `uf-*` · **CSS:** `--uf-*` and `::part()`
+- **Events:** form controls fire the native `input` and `change`; other components fire `uf-*` events, like `uf-show`, `uf-item-select` or `uf-page-change`.
+- **Names and titles:** `label` is a component's accessible name, shown where the component has a visible title (form fields, dialog, drawer); `heading` is visible text only (alert, empty state); `summary` follows the native `<details>` (accordion item).
+- **Button variants** say how important the action is (`primary`, `secondary`, `danger`) or how it looks (`outline`, `ghost`, `link`). `accent` in alert, badge and progress is the brand color.
 - Each component lives in `packages/core/src/components/<name>/` with `<name>.ts`, `<name>.styles.ts` and `<name>.test.ts`.
 - Components document their API with JSDoc (`@tag`, `@slot`, `@csspart`, `@cssprop`, `@event`). The build turns that into `custom-elements.json`, which drives IDE autocomplete, the React wrappers and (soon) the docs.
 - Form controls are form-associated through `ElementInternals`.

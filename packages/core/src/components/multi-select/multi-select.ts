@@ -45,7 +45,7 @@ interface Row {
  * @csspart box - The bordered box with the chips and the input.
  * @csspart chips - The list of picked options.
  * @csspart chip - A picked option.
- * @csspart chip-remove - A chip's remove button.
+ * @csspart chip-remove-button - A chip's remove button.
  * @csspart input - The native `<input>`.
  * @csspart toggle - The button that opens the list.
  * @csspart listbox - The floating list.
@@ -643,7 +643,7 @@ export class UfMultiSelect extends FormControl {
                   ${option.label}
                   <button
                     class="chip-remove"
-                    part="chip-remove"
+                    part="chip-remove-button"
                     type="button"
                     aria-label=${this.translator.t('removeOption', { name: option.label })}
                     ?disabled=${this.isDisabled}

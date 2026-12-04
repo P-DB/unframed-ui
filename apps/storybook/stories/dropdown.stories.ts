@@ -44,10 +44,10 @@ export const WithIcons: Story = {
 };
 
 export const SelectEvent: Story = {
-  name: 'Handling selection (uf-select)',
+  name: 'Handling selection (uf-item-select)',
   render: () => html`<div style="padding-bottom: 16rem">
     <uf-dropdown
-      @uf-select=${(e: CustomEvent<{ value: string; item: { checked: boolean; type: string } }>) => {
+      @uf-item-select=${(e: CustomEvent<{ value: string; item: { checked: boolean; type: string } }>) => {
         const { value, item } = e.detail;
         const state = item.type === 'checkbox' ? ` (checked: ${item.checked})` : '';
         (e.currentTarget as Element).parentElement!.querySelector('output')!.textContent = `uf-select: ${value}${state}`;

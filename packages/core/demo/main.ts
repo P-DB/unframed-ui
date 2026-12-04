@@ -40,7 +40,7 @@ document.querySelector('#confirm-delete')!.addEventListener('click', () => {
   toast('The project was deleted.', { variant: 'danger', title: 'Deleted' });
 });
 
-document.addEventListener('uf-select', (event) => {
+document.addEventListener('uf-item-select', (event) => {
   const { value, item } = (event as CustomEvent<{ value: string; item: { type: string; checked: boolean } }>).detail;
   const state = item.type === 'checkbox' ? (item.checked ? ' (on)' : ' (off)') : '';
   toast(`Menu: ${value}${state}`);
