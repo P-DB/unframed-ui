@@ -37,9 +37,11 @@ jobs:
 
       # No pending changesets means the Version Packages PR was just merged:
       # publish whatever isn't on npm yet (already-published versions are skipped).
-      # npm can take a minute to list a version it just took: a run right after the one
-      # that published sees it as missing, and npm then refuses it (409). The second try
-      # sees it and skips it; a real failure fails again.
+      # A try can fail although the packages made it: a transient npm or signing error,
+      # or a retry that sees a just-published version as missing (npm can take minutes
+      # to list it) and gets a 409. So the exit codes don't decide: verify-release.mjs
+      # checks every package's version is on npm, adds any missing tag, and the tags are
+      # always pushed. The step fails only if a version never reaches npm.
       - name: Publish to npm
         if: steps.changesets.outputs.has-changesets == 'false'
         # Changesets tags each release with an annotated tag, which needs a git user;
@@ -47,5 +49,8 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          npm run release || { sleep 90; npm run release; }
+          npm run release || { sleep 90; npm run release || echo "::warning::Publishing reported an error; checking what reached npm."; }
+          status=0
+          node scripts/verify-release.mjs || status=$?
           git push origin --tags
+          exit $status
