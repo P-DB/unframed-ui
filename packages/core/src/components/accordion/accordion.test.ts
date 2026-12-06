@@ -37,7 +37,7 @@ describe('uf-accordion', () => {
   });
 
   it('opens on header click and emits uf-show', async () => {
-    const { items, toggled } = await setup('multiple');
+    const { items } = await setup('multiple');
     const onShow = vi.fn();
     items[0].addEventListener('uf-show', onShow);
     items[0].header!.click();
