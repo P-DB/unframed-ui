@@ -17,4 +17,4 @@ import { UfButton, UfTabs } from '@unframed/react';
 
 **[Documentation](https://p-db.github.io/unframed-ui/)** · **[Storybook](https://p-db.github.io/unframed-ui/storybook/)** · **[GitHub](https://github.com/P-DB/unframed-ui)**
 
-MIT licensed. Status: 0.x, APIs may change before 1.0.
+MIT licensed. Stable from 1.0: only a major release breaks the API ([stability policy](https://p-db.github.io/unframed-ui/docs/stability)).

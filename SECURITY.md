@@ -2,11 +2,12 @@
 
 ## Supported versions
 
-Security fixes go into the latest release of each package. During the 1.0 release candidates, that's the latest `rc`; after 1.0, the latest 1.x.
+Security fixes go into the latest 1.x release of each package.
 
 | Version | Supported |
 |---|---|
-| Latest 1.0 release candidate (`rc` tag) | ✅ |
+| Latest 1.x | ✅ |
+| 1.0 release candidates | ❌ Please upgrade to 1.0 |
 | 0.x | ❌ Please upgrade |
 
 ## Reporting a vulnerability
@@ -17,7 +18,7 @@ Security fixes go into the latest release of each package. During the 1.0 releas
 
 Include what you can:
 
-- the package and version, like `@unframed/core@1.0.0-rc.6`
+- the package and version, like `@unframed/core@1.0.0`
 - what an attacker could do, and under which conditions
 - the steps or a small example to reproduce it
 - a fix or a mitigation, if you have one in mind
