@@ -1,5 +1,29 @@
 # @unframed/tokens
 
+## 1.0.0
+
+### Major Changes
+
+- 9e7d7d7: **Unframed 1.0.** The public API listed on the [Stability](https://p-db.github.io/unframed-ui/docs/stability) page is now stable: from here, only a major release breaks it. A plain `npm install @unframed/core` now gets 1.0; the `@rc` tag is no longer needed.
+  
+  What changed since 0.13, across the release candidates (each listed in its own entry below):
+  
+  - **Renamed before the freeze:** the menu and dropdown event `uf-select` is now `uf-item-select`, and the multi-select part `chip-remove` is now `chip-remove-button`.
+  - **New:** `<uf-button-group>`, Windows high contrast (forced colors) support in every component, and `@unframed/mcp`, an MCP server that lets AI coding tools look up components and check the code they write.
+  - **Types:** table rows typed by your own interfaces, typed table columns, and any autofill token in `autocomplete`.
+  - **Tested** against the oldest supported React (18.0), Vue (3.4) and Angular (20.0), as well as the latest.
+
+### Minor Changes
+
+- 21b66d6: One corner radius everywhere: 2px. `--uf-radius-control` (buttons and fields) goes from 0 to 2px, and `--uf-radius-sm`, `--uf-radius-md` and `--uf-radius-lg` (cards, menus, dialogs) from 4, 8 and 12px to 2px, so controls and the surfaces around them match. Tooltips follow `--uf-radius-sm` instead of being always square.
+  
+  To get the previous look back, set `--uf-radius-control: 0px`, `--uf-radius-sm: 4px`, `--uf-radius-md: 8px` and `--uf-radius-lg: 12px` on `:root`.
+
+### Patch Changes
+
+- fa87309: New `<uf-button-group>`: related buttons joined into one bar. Neighbors share one border, only the outer corners are rounded, and filled or ghost buttons get a thin line between them. Buttons stay joined when wrapped in a tooltip or used as a dropdown trigger, so it makes split buttons too. `orientation="vertical"` stacks them, and a `label` names the group for assistive tech.
+- 21b66d6: Softer shadows on surfaces over the page. In the dark theme, the accent glow around cards, popovers, menus, dialogs and drawers is about half as strong and tighter, with a fainter edge. In the light theme, dialog and drawer shadows are lighter.
+
 ## 1.0.0-rc.9
 
 No changes in this release.
