@@ -9,7 +9,7 @@
 
 Unframed is a library of accessible, themeable web components built with [Lit](https://lit.dev). They work in React, Vue, Angular, Svelte, Astro, plain HTML, or anything else that renders the DOM.
 
-> Status: 1.0 release candidate. Install it with the `rc` tag, like `npm install @unframed/core@rc`. The API changes before 1.0 only to fix a problem found in a release candidate.
+> Status: stable. From 1.0, Unframed follows semantic versioning: only a major release breaks the public API. See [Stability](https://p-db.github.io/unframed-ui/docs/stability).
 
 ## Packages
 

@@ -1,6 +1,6 @@
 # Packages
 
-Unframed is seven npm packages under the `@unframed` scope, released together with the same version. You install two: the tokens, and either the components or your framework's package. While the version starts with `0.`, a minor release may include breaking changes, listed in the changelog.
+Unframed is seven npm packages under the `@unframed` scope, released together with the same version. You install two: the tokens, and either the components or your framework's package. Only a major release breaks the public API: see Stability.
 
 | Package | What it is | Install it |
 |---|---|---|

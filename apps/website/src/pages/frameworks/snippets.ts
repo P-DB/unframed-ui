@@ -4,10 +4,12 @@
 import core from '../../../../../packages/core/package.json' with { type: 'json' };
 
 /**
- * The version the CDN examples pin: the current minor, since 0.x minors can break, or the
- * exact version of a release candidate, which a range like `1.0` doesn't match.
+ * The version the CDN examples pin: the current major from 1.0 (only majors break), the
+ * current minor before it (0.x minors could), or the exact version of a pre-release,
+ * which no range matches.
  */
-const cdnVersion = core.version.includes('-') ? core.version : core.version.split('.').slice(0, 2).join('.');
+const [major, minor] = core.version.split('.');
+const cdnVersion = core.version.includes('-') ? core.version : major === '0' ? `${major}.${minor}` : major;
 
 export const html = {
   install: 'npm install @unframed/core @unframed/tokens',

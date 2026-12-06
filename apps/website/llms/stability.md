@@ -6,9 +6,7 @@ What counts as a breaking change, which browsers and frameworks are supported, a
 
 Every package follows semantic versioning, and they're all released together with the same version number. Patch releases fix bugs, minor releases add features, and only major releases break the public API.
 
-While the version starts with `0.`, a minor release (0.10 → 0.11) may also include breaking changes. Each one is listed in the changelog with what to change in your code.
-
-Release candidates (`1.0.0-rc.0`, `1.0.0-rc.1`…) come before 1.0. They're published under the `rc` tag, so a plain `npm install` keeps the latest `0.` release until 1.0.0 is out: install one with `@rc`, like `npm install @unframed/core@rc`. Between release candidates the API changes only to fix a problem found in one, listed in the changelog.
+This applies from 1.0. Before it, minor 0.x releases and the 1.0 release candidates could include breaking changes; the changelog lists each one with what to change in your code.
 
 ## The public API
 

@@ -149,9 +149,8 @@ export function Packages() {
         ]}
       />
       <p>
-        All packages are released together with the same version number. While the version starts with <code>0.</code>,
-        a minor release (0.2 → 0.3) may include breaking changes, listed in the changelog. See{' '}
-        <NavLink to="/docs/stability">Stability</NavLink> for what counts as one.
+        All packages are released together with the same version number, and only a major release breaks the public API.
+        See <NavLink to="/docs/stability">Stability</NavLink> for what counts as a breaking change.
       </p>
 
       <h2>The packages</h2>
