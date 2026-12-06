@@ -5,7 +5,9 @@
 //
 // For each public package: waits until its current version is on npm, then makes
 // sure the release has its git tag (`@unframed/core@1.0.0`), creating a missing one
-// on this commit. Fails only if a version never shows up on npm.
+// on this commit. Tags are looked up on the remote: CI checks out without them, so a
+// tag missing locally may well exist already. Fails only if a version never shows up
+// on npm.
 //
 //   node scripts/verify-release.mjs        (VERIFY_TIMEOUT_SECONDS, default 300)
 import { spawnSync } from 'node:child_process';
@@ -29,10 +31,17 @@ while (missing.length && Date.now() - started < timeout) {
   missing = missing.filter((pkg) => !onNpm(pkg));
 }
 
+const remote = run('git', ['ls-remote', '--tags', 'origin']);
+if (remote.status !== 0) throw new Error(`Couldn't list the remote's tags: ${remote.stderr}`);
+const remoteTags = new Set(remote.stdout.split('\n').map((line) => line.split('\trefs/tags/')[1]?.replace(/\^\{\}$/, '')).filter(Boolean));
+
 for (const pkg of packages.filter((p) => !missing.includes(p))) {
   const tag = `${pkg.name}@${pkg.version}`;
-  if (run('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${tag}`]).status === 0) {
+  if (remoteTags.has(tag)) {
     console.log(`${tag}: on npm, tagged`);
+  } else if (run('git', ['rev-parse', '--verify', '--quiet', `refs/tags/${tag}`]).status === 0) {
+    // Made by this release's publish: pushed with the other tags.
+    console.log(`${tag}: on npm, tag to push`);
   } else {
     const created = run('git', ['tag', '-a', tag, '-m', tag]);
     if (created.status !== 0) throw new Error(`Couldn't create ${tag}: ${created.stderr}`);
