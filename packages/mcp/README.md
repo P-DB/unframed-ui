@@ -51,4 +51,6 @@ In Claude Code, the [Unframed plugin](https://p-db.github.io/unframed-ui/docs/ai
 
 Ask for what you need, like "add a sign-up form with Unframed". The assistant finds the components, reads their API, writes the code and checks it with `validate_usage` before showing it to you.
 
+The tools and their inputs follow the library's [stability policy](https://p-db.github.io/unframed-ui/docs/stability): renaming or removing one is a breaking change. What they return keeps improving in any release.
+
 **[Documentation](https://p-db.github.io/unframed-ui/)** · **[GitHub](https://github.com/P-DB/unframed-ui)**

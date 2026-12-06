@@ -19,6 +19,8 @@ async function setup(attrs = '') {
   await settle();
   const items = [...accordion.querySelectorAll('uf-accordion-item')];
   const details = (i: number) => items[i].shadowRoot!.querySelector('details')!;
+  // For checking that nothing changed. To check that something did, wait for it with
+  // vi.waitFor: a fixed delay can be too short on a busy CI machine.
   const toggled = () => new Promise((r) => setTimeout(r, 30));
   return { accordion, items, details, toggled };
 }
@@ -35,25 +37,24 @@ describe('uf-accordion', () => {
   });
 
   it('opens on header click and emits uf-show', async () => {
-    const { items, toggled } = await setup('multiple');
+    const { items } = await setup('multiple');
     const onShow = vi.fn();
     items[0].addEventListener('uf-show', onShow);
     items[0].header!.click();
-    await toggled();
-    expect(items[0].open).toBe(true);
-    expect(onShow).toHaveBeenCalledOnce();
+    await vi.waitFor(() => {
+      expect(items[0].open).toBe(true);
+      expect(onShow).toHaveBeenCalledOnce();
+    });
   });
 
   it('closes the other items unless multiple is set', async () => {
     const single = await setup();
     single.items[0].header!.click();
-    await single.toggled();
-    expect(single.items.map((i) => i.open)).toEqual([true, false, false, false]);
+    await vi.waitFor(() => expect(single.items.map((i) => i.open)).toEqual([true, false, false, false]));
 
     const multi = await setup('multiple');
     multi.items[0].header!.click();
-    await multi.toggled();
-    expect(multi.items.map((i) => i.open)).toEqual([true, true, false, false]);
+    await vi.waitFor(() => expect(multi.items.map((i) => i.open)).toEqual([true, true, false, false]));
   });
 
   it('does not toggle a disabled item', async () => {

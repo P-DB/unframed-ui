@@ -25,6 +25,7 @@ Changing or removing any of these is a breaking change:
 | Translation keys | The keys of `setTranslations()`, and their placeholders like `{count}`. |
 | Framework packages | Component and prop names, events like `onUfHide`, and the `v-model` and `ngModel` bindings. |
 | CLI | The commands and options of `@unframed/cli`. |
+| MCP server | The tools of `@unframed/mcp`, like `get_component` and `validate_usage`, and their inputs. |
 
 These are not part of it, and can change in any release:
 
@@ -34,6 +35,7 @@ These are not part of it, and can change in any release:
 | Members marked internal | Anything not in the API tables, even if JavaScript lets you reach it. |
 | Exact look | Colors, spacing and motion can be refined in any release, within the same design. |
 | Default texts | The English wording, and that of the built-in languages, may be improved. The keys stay. |
+| MCP answers | The wording and layout of what the MCP tools return, and which problems `validate_usage` finds, improve in any release. |
 
 ## Browsers
 
@@ -50,7 +52,7 @@ A few refinements only show where the browser supports them, like the accordion'
 | `@unframed/angular` | Angular 20 and later |
 | `@unframed/core` | Any framework, or none |
 
-Dropping a framework version is a breaking change.
+Every change is also checked against the oldest version of each: React 18.0, Vue 3.4 and Angular 20.0. Dropping a framework version is a breaking change.
 
 ## Deprecations
 
