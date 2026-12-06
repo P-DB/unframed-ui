@@ -1,5 +1,42 @@
 # @unframed/core
 
+## 1.0.0
+
+### Major Changes
+
+- 9e7d7d7: **Unframed 1.0.** The public API listed on the [Stability](https://p-db.github.io/unframed-ui/docs/stability) page is now stable: from here, only a major release breaks it. A plain `npm install @unframed/core` now gets 1.0; the `@rc` tag is no longer needed.
+  
+  What changed since 0.13, across the release candidates (each listed in its own entry below):
+  
+  - **Renamed before the freeze:** the menu and dropdown event `uf-select` is now `uf-item-select`, and the multi-select part `chip-remove` is now `chip-remove-button`.
+  - **New:** `<uf-button-group>`, Windows high contrast (forced colors) support in every component, and `@unframed/mcp`, an MCP server that lets AI coding tools look up components and check the code they write.
+  - **Types:** table rows typed by your own interfaces, typed table columns, and any autofill token in `autocomplete`.
+  - **Tested** against the oldest supported React (18.0), Vue (3.4) and Angular (20.0), as well as the latest.
+
+### Minor Changes
+
+- f3a2e7c: Two names change before the 1.0 API freeze, so they can't be confused with others.
+  
+  - **The `uf-select` event is now `uf-item-select`**, on `<uf-menu>` and `<uf-dropdown>`. The old name was also the tag of `<uf-select>`, the select field, which fires the native `change`. Update your listeners: `addEventListener('uf-item-select', …)`, `onUfItemSelect` in React, `@uf-item-select` in Vue, `(uf-item-select)` in Angular. The detail is unchanged.
+  - **`<uf-multi-select>`'s `chip-remove` part is now `chip-remove-button`**, like `remove-button` in `<uf-file-upload>` and `close-button` elsewhere. Update `::part(chip-remove)` selectors.
+- fa87309: New `<uf-button-group>`: related buttons joined into one bar. Neighbors share one border, only the outer corners are rounded, and filled or ghost buttons get a thin line between them. Buttons stay joined when wrapped in a tooltip or used as a dropdown trigger, so it makes split buttons too. `orientation="vertical"` stacks them, and a `label` names the group for assistive tech.
+- 182bfc3: `<uf-drawer>` floats a little away from the screen's edges, with a border and rounded corners all around, like the other panels. The new `--uf-drawer-gap` sets the space (12px by default); `--uf-drawer-gap: 0` puts it against the edge as before. `--uf-drawer-radius` now rounds every corner.
+- 283ffd3: Support for Windows high contrast (forced colors mode). When the system forces its own colors, components no longer lose what was drawn with backgrounds or shadows: checked switches and checkboxes, the checked radio, the selected segment, tab, page, calendar day and menu or listbox option are shown in the system's selection color; slider tracks, progress bars, spinners, skeletons, avatars and badge dots keep their shape; focused fields get an outline; disabled controls turn the system's grey; and link buttons look like links. The default look doesn't change.
+- 21b66d6: One corner radius everywhere: 2px. `--uf-radius-control` (buttons and fields) goes from 0 to 2px, and `--uf-radius-sm`, `--uf-radius-md` and `--uf-radius-lg` (cards, menus, dialogs) from 4, 8 and 12px to 2px, so controls and the surfaces around them match. Tooltips follow `--uf-radius-sm` instead of being always square.
+  
+  To get the previous look back, set `--uf-radius-control: 0px`, `--uf-radius-sm: 4px`, `--uf-radius-md: 8px` and `--uf-radius-lg: 12px` on `:root`.
+
+### Patch Changes
+
+- ab6808b: Buttons and form controls that start disabled can be enabled again. Setting `disabled` back to `false`, as frameworks do when a form becomes valid, left `<uf-button>`, `<uf-input>`, `<uf-number-input>`, `<uf-textarea>`, `<uf-checkbox>`, `<uf-switch>` and `<uf-radio-group>` disabled inside until something else made them render.
+- 499ea0d: `<uf-segmented-control>`: when it's stretched, like an item of a grid, the options share the width instead of leaving an empty bordered area at the end.
+- 534b4ca: Typed data and autofill hints type-check as written. `<uf-table>` takes rows typed by your own interfaces or type aliases, like `rows={orders}` with `orders: Order[]`, and `TableColumn<Order>` types `row` in `format` and `compare` and suggests the keys of `Order`. `TableRow` is now `object`: to read a property of `table.rows` by a dynamic key, cast the rows to your own type. `autocomplete` on `<uf-input>`, `<uf-textarea>` and `<uf-select>` accepts any HTML autofill token, such as `nickname`, which TypeScript's `AutoFill` type leaves out, and still suggests the common ones.
+- Updated dependencies [9e7d7d7]
+- Updated dependencies [fa87309]
+- Updated dependencies [21b66d6]
+- Updated dependencies [21b66d6]
+  - @unframed/tokens@1.0.0
+
 ## 1.0.0-rc.9
 
 ### Minor Changes
