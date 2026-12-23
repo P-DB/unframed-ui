@@ -220,19 +220,22 @@ h3 {
 
 .site-header__nav {
   display: flex;
-  gap: 1.25rem;
+  gap: 0.25rem;
 }
 
+/* Ghost <uf-button> links, in the header's own colors. */
 .site-header__link {
-  color: #e5dbf6; /* 5.6:1 even on the purple end of the header */
-  text-decoration: none;
+  --uf-button-color: #e5dbf6; /* 5.6:1 even on the purple end of the header */
+  --uf-button-font-weight: 500;
+}
+
+.site-header__link::part(base) {
   font-size: 0.9375rem;
-  font-weight: 500;
 }
 
 .site-header__link:hover,
 .site-header__link--active {
-  color: #fff;
+  --uf-button-color: #fff;
 }
 
 /* Docs layout: sidebar + content */
@@ -258,6 +261,11 @@ h3 {
   align-self: start;
   max-height: calc(100vh - 7rem);
   overflow: auto;
+  /* Room for the links' focus ring, which the scrolling box would clip;
+     the negative margin keeps the links where they were. */
+  --_ring-room: calc(var(--uf-focus-ring-width) + var(--uf-focus-ring-offset));
+  padding: var(--_ring-room);
+  margin: calc(-1 * var(--_ring-room));
 }
 
 /* Sidebar navigation */
@@ -278,22 +286,32 @@ h3 {
   text-transform: uppercase;
 }
 
+/* Ghost <uf-button> links, one per line, with a bar on the current page. */
 .sidebar__link {
   display: block;
-  padding: 0.25rem 0.75rem;
+  --uf-button-color: var(--uf-color-text-muted);
+  --uf-button-font-weight: 400;
+  --uf-button-padding: 0.75rem;
+}
+
+.sidebar__link::part(base) {
+  width: 100%;
+  justify-content: flex-start;
   border-inline-start: 2px solid transparent;
-  color: var(--uf-color-text-muted);
-  text-decoration: none;
+  font-size: 0.9375rem;
 }
 
 .sidebar__link:hover {
-  color: var(--uf-color-text);
+  --uf-button-color: var(--uf-color-text);
 }
 
 .sidebar__link--active {
-  border-color: var(--uf-color-accent-strong);
-  color: var(--uf-color-text);
-  font-weight: 500;
+  --uf-button-color: var(--uf-color-text);
+  --uf-button-font-weight: 500;
+}
+
+.sidebar__link--active::part(base) {
+  border-inline-start-color: var(--uf-color-accent-strong);
 }
 
 /* The docs navigation on phones: a Menu button opening a drawer. Hidden on wide screens. */
@@ -1341,4 +1359,27 @@ main:has(> .page-error),
   margin-top: 2px;
   color: var(--uf-color-text-muted);
   font-size: var(--uf-font-size-sm);
+}
+
+/* The site's own links and controls get the components' focus ring, so focus
+   looks the same everywhere: the logo, links in text, the home page's pill. */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: var(--uf-focus-ring-width) solid var(--uf-color-focus-ring);
+  outline-offset: var(--uf-focus-ring-offset);
+}
+
+/* Links take the buttons' corner radius, so the ring has the same shape. */
+:where(a):focus-visible {
+  border-radius: var(--uf-radius-control);
+}
+
+/* The logos get the box of a small <uf-button>: its height, side padding and
+   corners, so their focus ring matches the buttons next to them. Negative
+   margins keep the wordmark where it was. */
+.site-header__logo,
+.site-footer__brand {
+  --_pad-block: calc((var(--uf-size-control-sm) - 1em) / 2);
+  padding: var(--_pad-block) var(--uf-space-3);
+  margin: calc(-1 * var(--_pad-block)) calc(-1 * var(--uf-space-3));
+  border-radius: var(--uf-radius-control);
 }
