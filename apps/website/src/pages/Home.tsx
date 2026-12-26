@@ -1,7 +1,8 @@
 import { toast } from '@unframed/core';
 import { UfAlert, UfAvatar, UfBadge, UfButton, UfCard, UfCheckbox, UfCombobox, UfDatePicker, UfIcon, UfInput, UfProgress, UfSwitch } from '@unframed/react';
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import { Link } from 'react-router';
+import { LinkButton } from '../components/LinkButton';
 import { CodeBlock } from '../components/CodeBlock';
 import { ComponentCards } from '../components/LinkCards';
 import { storybookUrl } from '../links';
@@ -137,7 +138,6 @@ function Greeting() {
 }
 
 export function Home() {
-  const navigate = useNavigate();
 
   return (
     <>
@@ -163,18 +163,18 @@ export function Home() {
             code when you want to.
           </p>
           <div className="hero__actions">
-            <UfButton size="lg" onClick={() => navigate('/docs/getting-started')}>
+            <LinkButton to="/docs/getting-started" size="lg">
               Get started
-            </UfButton>
+            </LinkButton>
             <UfButton size="lg" variant="outline" href={storybookUrl} target="_blank">
               Open Storybook
               <UfIcon slot="suffix" name="chevron-right" />
             </UfButton>
           </div>
-          <UfButton variant="link" className="hero__browse" onClick={() => navigate('/components')}>
+          <LinkButton to="/components" variant="link" className="hero__browse">
             Browse all components
             <UfIcon slot="suffix" name="chevron-right" />
-          </UfButton>
+          </LinkButton>
           <ul className="hero__checks" aria-label="Accessible by default">
             {checks.map((check) => (
               <li key={check}>

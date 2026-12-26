@@ -1,7 +1,8 @@
 import { UfButton, UfDrawer, UfIcon } from '@unframed/react';
 import { Suspense, useEffect, useState } from 'react';
-import { NavLink, Outlet, ScrollRestoration, useLocation, useNavigate, useOutletContext } from 'react-router';
+import { NavLink, Outlet, ScrollRestoration, useLocation, useOutletContext } from 'react-router';
 import { isActive, navSections } from '../nav';
+import { LinkButton } from './LinkButton';
 import { SiteSearch } from './SiteSearch';
 import { LogoMark } from './Logo';
 
@@ -16,7 +17,6 @@ export const useSiteTheme = () => useOutletContext<Theme>();
  */
 function MobileMenu({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
   const current = navSections.flatMap((s) => s.links).find((entry) => isActive(entry, pathname));
 
   useEffect(() => setOpen(false), [pathname]);
@@ -46,21 +46,15 @@ function MobileMenu({ pathname }: { pathname: string }) {
               {section.links.map((entry) => {
                 const active = isActive(entry, pathname);
                 return (
-                  <UfButton
+                  <LinkButton
                     key={entry.to}
+                    to={entry.to}
                     className={`docs-menu__link${active ? ' docs-menu__link--active' : ''}`}
                     variant="ghost"
-                    href={entry.to}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={(event) => {
-                      // Plain clicks stay in the app; Ctrl/Cmd/Shift-clicks open a new tab as usual.
-                      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                      event.preventDefault();
-                      navigate(entry.to);
-                    }}
+                    current={active}
                   >
                     {entry.label}
-                  </UfButton>
+                  </LinkButton>
                 );
               })}
             </section>
@@ -71,10 +65,11 @@ function MobileMenu({ pathname }: { pathname: string }) {
   );
 }
 
-/** BEM classes for NavLinks, with the --active modifier on the current page. */
-const sidebarLink = ({ isActive }: { isActive: boolean }) => `sidebar__link${isActive ? ' sidebar__link--active' : ''}`;
-const headerLink = ({ isActive }: { isActive: boolean }) =>
-  `site-header__link${isActive ? ' site-header__link--active' : ''}`;
+/** The header's sections: highlighted on any page under them, marked current on their own page. */
+const headerLinks = [
+  { to: '/docs/getting-started', label: 'Docs', section: '/docs' },
+  { to: '/components', label: 'Components', section: '/components' },
+];
 
 /** The visitor's saved choice, or dark: the site's default look. */
 function initialTheme(): Theme {
@@ -113,12 +108,18 @@ export function Layout() {
               Unframed
             </NavLink>
             <nav className="site-header__nav" aria-label="Main">
-              <NavLink to="/docs/getting-started" className={headerLink}>
-                Docs
-              </NavLink>
-              <NavLink to="/components" className={headerLink}>
-                Components
-              </NavLink>
+              {headerLinks.map((link) => (
+                <LinkButton
+                  key={link.to}
+                  to={link.to}
+                  variant="ghost"
+                  size="sm"
+                  className={`site-header__link${pathname.startsWith(link.section) ? ' site-header__link--active' : ''}`}
+                  current={pathname === link.to}
+                >
+                  {link.label}
+                </LinkButton>
+              ))}
             </nav>
           </div>
           <SiteSearch theme={theme} />
@@ -135,11 +136,21 @@ export function Layout() {
             {navSections.map((section) => (
               <div key={section.heading} className="sidebar__section">
                 <h4 className="sidebar__heading">{section.heading}</h4>
-                {section.links.map((entry) => (
-                  <NavLink key={entry.to} to={entry.to} end={entry.end} className={sidebarLink}>
-                    {entry.label}
-                  </NavLink>
-                ))}
+                {section.links.map((entry) => {
+                  const active = isActive(entry, pathname);
+                  return (
+                    <LinkButton
+                      key={entry.to}
+                      to={entry.to}
+                      variant="ghost"
+                      size="sm"
+                      className={`sidebar__link${active ? ' sidebar__link--active' : ''}`}
+                      current={active}
+                    >
+                      {entry.label}
+                    </LinkButton>
+                  );
+                })}
               </div>
             ))}
           </nav>
